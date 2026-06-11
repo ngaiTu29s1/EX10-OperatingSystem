@@ -4,49 +4,55 @@ Dự án này hiện thực hóa một hệ thống lập lịch tác vụ phân
 
 ---
 
-## 1. Cấu Trúc Thư Mục
-Dự án được tổ chức gọn gàng như sau:
-*   `include/`: Chứa các file tiêu đề (`.h`, `.hpp`) bao gồm giao thức JSON, định nghĩa bản tin mạng và các khai báo tác vụ CPU.
-*   `src/`: Chứa mã nguồn hiện thực hóa (`.cpp`) cho Master, Worker, Client và các hàm tính toán CPU.
-*   `Makefile`: Cấu hình biên dịch tự động.
-*   `run_experiment.sh`: Kịch bản Bash chạy thử nghiệm tự động.
-*   `README.md`: Hướng dẫn sử dụng này.
+## 📋 HƯỚNG DẪN NỘP BÀI (SUBMISSION GUIDE)
+
+Theo yêu cầu của đề tài Bài tập lớn môn Hệ điều hành, các thành viên cần thực hiện nộp bài turn-in riêng biệt. Hồ sơ nộp bài của bạn đã được chuẩn bị đầy đủ bao gồm các thành phần sau:
+
+### 1. Báo cáo Chi tiết (Tệp PDF hoặc DOCX)
+Bạn đã có sẵn các file báo cáo được điền đầy đủ thông tin về Trường Điện - Điện tử, giảng viên hướng dẫn (PGS. TS. Phạm Văn Tiến), mã lớp học phần (169263), thông tin cá nhân của bạn và số liệu thực nghiệm:
+*   **Tệp PDF chính thức (khuyên dùng để nộp ngay):** [BaoCao_Distributed_Task_Scheduler.pdf](BaoCao_Distributed_Task_Scheduler.pdf) (đã được căn lề chuẩn, font Times New Roman, định dạng HUST chuyên nghiệp).
+*   **Tệp HTML nguồn:** [BaoCao_Distributed_Task_Scheduler.html](BaoCao_Distributed_Task_Scheduler.html) (nếu giáo viên bắt buộc nộp file Word `.docx`, hãy mở file HTML này bằng Microsoft Word, rồi bấm **File -> Save As -> Word Document (.docx)**).
+*   **Tệp Markdown thô:** [BaoCao_Distributed_Task_Scheduler.md](BaoCao_Distributed_Task_Scheduler.md).
+
+### 2. Các Ảnh Chụp Màn Hình Minh Chứng
+Các ảnh chụp màn hình chạy thực tế hệ thống của bạn đã được lọc bỏ ảnh lỗi, tối ưu và lưu trữ trực tiếp tại thư mục `/home/TranTuanTu_20223819/Pictures/Screenshots` với các tên gọi tương ứng để chèn vào báo cáo:
+1.  `Master_KhoiDong_DangKy.png`: Minh chứng Master khởi động và nhận diện các Worker.
+2.  `Worker1_KhoiDong_DangKy.png`: Minh chứng Worker 1 đăng ký thành công và gửi nhịp tim.
+3.  `Worker2_KhoiDong_DangKy.png`: Minh chứng Worker 2 đăng ký thành công và gửi nhịp tim.
+4.  `Master_PhanPhoi_NhanKetQua.png`: Minh chứng Master nhận 10 tác vụ, chia tải và nhận lại kết quả.
+5.  `Worker1_ThucThi_GuiKetQua.png`: Minh chứng Worker 1 xử lý song song các tác vụ lẻ.
+6.  `Worker2_ThucThi_GuiKetQua.png`: Minh chứng Worker 2 xử lý song song các tác vụ chẵn.
+7.  `Client_NhanKetQua_DoHieuNang.png`: Bảng tổng kết thời gian chạy (143 ms) và thông lượng của Client.
+
+### 3. Mã Nguồn trên Github
+Mã nguồn dự án của bạn đã được liên kết với Github thành công:
+*   **Địa chỉ Repository:** `https://github.com/ngaiTu29s1/EX10-OperatingSystem` (đã được điền sẵn vào mục 5 của báo cáo).
+*   *Lưu ý:* Đảm bảo kho lưu trữ này đã được chuyển sang chế độ **Public** trên trang web Github để Giảng viên có thể truy cập và chấm điểm.
 
 ---
 
-## 2. Hướng Dẫn Biên Dịch
-Trước khi chạy, hãy mở Terminal trong thư mục này và chạy lệnh biên dịch:
+## 💻 HƯỚNG DẪN BIÊN DỊCH VÀ CHẠY THỬ NGHIỆM
+
+### 1. Hướng dẫn Biên dịch
+Mở Terminal tại thư mục gốc của dự án và chạy:
 ```bash
 make clean && make
 ```
-Sau khi biên dịch thành công, bạn sẽ nhận được 3 file thực thi ở thư mục gốc:
-*   `master`: Tiến trình điều phối trung tâm.
-*   `worker`: Tiến trình tính toán.
-*   `client`: Tiến trình gửi tác vụ và đo lường hiệu năng.
+Sau khi biên dịch thành công, bạn sẽ nhận được 3 file thực thi ở thư mục gốc: `master`, `worker` và `client`.
 
----
-
-## 3. Cách Chạy Thử Nghiệm
-
-### Cách 1: Sử Dụng Script Tự Động (Khuyên dùng)
-Chạy script Bash sau để mở menu tương tác:
+### 2. Cách Chạy Thử Nghiệm Tự Động
+Chạy script Bash sau để kiểm tra tự động các bài thử nghiệm về Hiệu năng (Scalability), Thuật toán Lập lịch (Policies) hoặc Chịu lỗi (Failure Recovery):
 ```bash
 ./run_experiment.sh
 ```
-Bạn có thể chọn chạy các bài thử nghiệm:
-1.  **Scalability (Tính mở rộng):** Đo thời gian hoàn thành 60 tác vụ khi tăng số lượng Worker từ 1 -> 2 -> 4.
-2.  **Scheduling Policies (So sánh lập lịch):** Đo hiệu năng so sánh giữa các thuật toán lập lịch `FIFO`, `Round Robin` và `Least Loaded`.
-3.  **Failure Recovery (Khả năng chịu lỗi):** Chạy thử nghiệm 3 Workers, tự động tắt đột ngột (kill -9) Worker 2 khi đang tính toán để kiểm tra xem Master có tự động giao lại việc cho các Worker còn lại không.
 
----
-
-### Cách 2: Chạy Thủ Công Trên 1 Máy (Localhost)
-Để trực quan hóa quá trình giao tiếp, bạn hãy mở các cửa sổ/tab Terminal khác nhau và chạy theo thứ tự:
+### 3. Cách Chạy Thủ Công (Để kiểm tra trực quan)
+Mở 4 tab/cửa sổ Terminal khác nhau và khởi chạy theo thứ tự:
 
 1.  **Terminal 1 (Chạy Master):**
     ```bash
     ./master fifo 8080
-    # Cú pháp: ./master [thuật_toán_lập_lịch: fifo|rr|ll] [cổng_lắng_nghe]
+    # Cú pháp: ./master [chính_sách: fifo|rr|ll] [cổng_lắng_nghe]
     ```
 2.  **Terminal 2 (Chạy Worker 1):**
     ```bash
@@ -60,33 +66,13 @@ Bạn có thể chọn chạy các bài thử nghiệm:
 4.  **Terminal 4 (Chạy Client gửi tác vụ):**
     ```bash
     ./client 10 prime_counting 200000 8080
-    # Cú pháp: ./client [Số_tác_vụ] [Loại_tác_vụ] [Tham_số_đầu_vào] [Cổng_Master] [IP_Master]
+    # Cú pháp: ./client [Số_tác_vụ] [Loại_tác_vụ] [Đầu_vào] [Cổng_Master] [IP_Master]
     ```
 
 ---
 
-### Cách 3: Chạy Trên Nhiều Máy Tính Khác Nhau (Mạng LAN)
-Nếu muốn chạy trên nhiều máy tính thực tế trong mạng:
-
-1.  Xác định địa chỉ IP của máy chạy Master (ví dụ: `192.168.1.50`).
-2.  Trên máy Master, khởi chạy:
-    ```bash
-    ./master ll 8080
-    ```
-3.  Trên các máy Worker khác, chạy lệnh kết nối tới IP của Master:
-    ```bash
-    ./worker 1 8080 4 192.168.1.50
-    ```
-4.  Trên máy Client (bất kỳ máy nào trong mạng), gửi tác vụ tới Master:
-    ```bash
-    ./client 50 prime_counting 200000 8080 192.168.1.50
-    ```
-
----
-
-## 4. Các Loại Tác Vụ Được Hỗ Trợ
-Khi chạy Client, bạn có thể thay đổi tham số `Loại_tác_vụ` bằng các từ khóa sau:
-*   `prime_counting`: Đếm số lượng số nguyên tố $\le N$ (Tham số đầu vào: ví dụ `"200000"`).
-*   `matrix_mult`: Nhân ma trận kích thước $N \times N$ (Tham số đầu vào: ví dụ `"200"`).
-*   `monte_carlo`: Ước lượng số $\pi$ bằng Monte Carlo (Tham số đầu vào: số lượng mẫu, ví dụ `"1000000"`).
-*   `word_count`: Đếm tần suất từ (Tham số đầu vào: nội dung văn bản hoặc đường dẫn file text).
+## 🛠️ CÁC LOẠI TÁC VỤ HỖ TRỢ
+*   `prime_counting`: Đếm số nguyên tố $\le N$ (Ví dụ đầu vào: `"200000"`).
+*   `matrix_mult`: Nhân ma trận $N \times N$ (Ví dụ đầu vào: `"200"`).
+*   `monte_carlo`: Ước lượng số $\pi$ bằng Monte Carlo (Ví dụ đầu vào: `"1000000"`).
+*   `word_count`: Đếm tần suất từ (Ví dụ đầu vào: đoạn văn bản hoặc đường dẫn file text).
