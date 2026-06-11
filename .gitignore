@@ -1,0 +1,16 @@
+# Executables
+/master
+/worker
+/client
+
+# Logs and output files
+*.log
+*.out
+client_recovery.out
+
+# Object files and IDE directories
+*.o
+.vscode/
+.DS_Store
+
+*.pdf
