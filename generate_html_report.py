@@ -119,15 +119,22 @@ html_content = """<!DOCTYPE html>
             text-indent: 0px;
             line-height: 1.3;
         }
-        .screenshot-placeholder {
-            border: 2px dashed #B40000;
-            background-color: #FFF5F5;
-            padding: 30px;
+        .img-container {
             text-align: center;
-            font-weight: bold;
-            color: #B40000;
-            margin-top: 20px;
-            margin-bottom: 20px;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        .img-container img {
+            width: 95%;
+            border: 1px solid #ccc;
+            box-shadow: 1px 1px 4px rgba(0,0,0,0.15);
+        }
+        .img-caption {
+            font-size: 11pt;
+            font-style: italic;
+            margin-top: 6px;
+            color: #444;
         }
     </style>
 </head>
@@ -339,15 +346,47 @@ html_content = """<!DOCTYPE html>
     
     <h2>4.1. Ảnh chụp Terminal Master Node:</h2>
     <p style="font-style: italic; text-indent: 0;">Mô tả: Minh chứng Master nhận đăng ký từ 2 Worker khác nhau, nhận danh sách công việc từ Client, lập lịch và phân phối công việc cho các Worker xử lý.</p>
-    <div class="screenshot-placeholder">[ẢNH CHỤP 1: Đính kèm ảnh chụp màn hình chạy lệnh ./master tại đây]</div>
+    
+    <div class="img-container">
+        <img src="/home/TranTuanTu_20223819/Pictures/Screenshots/Master_KhoiDong_DangKy.png" alt="Master Khởi động và Nhận đăng ký">
+        <div class="img-caption">Hình 4.1. Log khởi động của Master Node và nhận đăng ký từ các Worker</div>
+    </div>
+    
+    <div class="img-container">
+        <img src="/home/TranTuanTu_20223819/Pictures/Screenshots/Master_PhanPhoi_NhanKetQua.png" alt="Master Phân phối và Nhận kết quả">
+        <div class="img-caption">Hình 4.2. Log Master phân phối các tác vụ tính toán và nhận kết quả trả về từ Worker 1, Worker 2</div>
+    </div>
     
     <h2>4.2. Ảnh chụp Terminal các Worker Nodes:</h2>
     <p style="font-style: italic; text-indent: 0;">Mô tả: Minh chứng các Worker chạy tính toán tác vụ, trả về kết quả cho Master và định kỳ gửi tín hiệu sống Heartbeat.</p>
-    <div class="screenshot-placeholder">[ẢNH CHỤP 2: Đính kèm ảnh chụp màn hình chạy lệnh ./worker tại đây]</div>
+    
+    <div class="img-container">
+        <img src="/home/TranTuanTu_20223819/Pictures/Screenshots/Worker1_KhoiDong_DangKy.png" alt="Worker 1 Khởi động">
+        <div class="img-caption">Hình 4.3. Log khởi động, kết nối và đăng ký thành công của Worker Node 1</div>
+    </div>
+    
+    <div class="img-container">
+        <img src="/home/TranTuanTu_20223819/Pictures/Screenshots/Worker2_KhoiDong_DangKy.png" alt="Worker 2 Khởi động">
+        <div class="img-caption">Hình 4.4. Log khởi động, kết nối và đăng ký thành công của Worker Node 2</div>
+    </div>
+
+    <div class="img-container">
+        <img src="/home/TranTuanTu_20223819/Pictures/Screenshots/Worker1_ThucThi_GuiKetQua.png" alt="Worker 1 Thực thi tác vụ">
+        <div class="img-caption">Hình 4.5. Nhật ký Worker Node 1 nhận, thực thi song song các tác vụ lẻ và gửi trả kết quả cho Master</div>
+    </div>
+
+    <div class="img-container">
+        <img src="/home/TranTuanTu_20223819/Pictures/Screenshots/Worker2_ThucThi_GuiKetQua.png" alt="Worker 2 Thực thi tác vụ">
+        <div class="img-caption">Hình 4.6. Nhật ký Worker Node 2 nhận, thực thi song song các tác vụ chẵn và gửi trả kết quả cho Master</div>
+    </div>
 
     <h2>4.3. Ảnh chụp Terminal Client Submitter:</h2>
     <p style="font-style: italic; text-indent: 0;">Mô tả: Minh chứng Client gửi các tác vụ thành công, nhận đủ kết quả và in ra kết quả đo lường thời gian chạy cũng như thông lượng.</p>
-    <div class="screenshot-placeholder">[ẢNH CHỤP 3: Đính kèm ảnh chụp màn hình kết quả chạy của ./client tại đây]</div>
+    
+    <div class="img-container">
+        <img src="/home/TranTuanTu_20223819/Pictures/Screenshots/Client_NhanKetQua_DoHieuNang.png" alt="Client Nhận kết quả và Đo hiệu năng">
+        <div class="img-caption">Hình 4.7. Output của Client Submitter hiển thị danh sách các tác vụ hoàn thành, tổng thời gian xử lý và thông lượng hệ thống</div>
+    </div>
 
     <!-- MỤC 5 -->
     <h1>5. ĐỊA CHỈ GITHUB CHỨA MÃ NGUỒN</h1>
